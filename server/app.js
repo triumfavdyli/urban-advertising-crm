@@ -2,12 +2,14 @@ import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
 import { env } from './config/env.js';
+import { checkOrigin } from './middleware/checkOrigin.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
 import routes from './routes/index.js';
 
 const app = express();
 
 app.use(cors({ origin: env.clientUrl, credentials: true }));
+app.use(checkOrigin);
 // The business import accepts larger requests, but only after the login check.
 const readJson = express.json();
 app.use((req, res, next) =>

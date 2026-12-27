@@ -5,7 +5,9 @@ export const SESSION_COOKIE = 'urban_crm_session';
 
 const cookieOptions = {
   httpOnly: true,
-  sameSite: 'strict',
+  // In production the frontend and the API are on different sites (Netlify and Render).
+  // Browsers accept 'none' only together with secure. See also middleware/checkOrigin.js.
+  sameSite: env.isProduction ? 'none' : 'strict',
   secure: env.isProduction,
 };
 

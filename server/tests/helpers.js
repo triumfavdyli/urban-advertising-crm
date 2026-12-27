@@ -71,12 +71,13 @@ export async function createBusiness(values = {}) {
 
 const url = (path) => `http://localhost:${server.address().port}/api${path}`;
 
-export async function request(method, path, { body, cookie } = {}) {
+export async function request(method, path, { body, cookie, origin } = {}) {
   const response = await fetch(url(path), {
     method,
     headers: {
       ...(body && { 'Content-Type': 'application/json' }),
       ...(cookie && { Cookie: cookie }),
+      ...(origin && { Origin: origin }),
     },
     body: body && JSON.stringify(body),
   });
