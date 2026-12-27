@@ -1,5 +1,3 @@
-// Creates one demo account per role. Run with: npm run db:seed
-// Safe to repeat: existing records are left exactly as they are.
 import { env } from '../config/env.js';
 import { sequelize } from '../config/database.js';
 import { Business, ClientProfile, Partner, User } from '../models/index.js';

@@ -1,76 +1,190 @@
 # Urban Advertising CRM
 
-React + Vite frontend (`client/`), Express + Sequelize API (`server/`), MySQL via XAMPP.
-Requirements and plan are in `docs/`.
+**Urban Advertising CRM** is a web-based customer relationship management system designed to help advertising businesses manage their operations, business relationships, clients, partners, employees, and grant opportunities in one place.
+
+The platform provides role-based access, business management, data importing, communication tools, and an AI-powered Grant Assistant.
+
+## Live Demo
+
+- **Application:** [https://urban-advertising-crm.netlify.app](https://urban-advertising-crm.netlify.app)
+
+## Tech Stack
+
+| Area           | Technologies             |
+| -------------- | ------------------------ |
+| Frontend       | React, Vite, JavaScript  |
+| Backend        | Node.js, Express.js      |
+| Database       | MySQL                    |
+| ORM            | Sequelize                |
+| AI Integration | Google Gemini            |
+| Deployment     | Netlify, Render, Railway |
+
+## Key Features
+
+- **User Management:** Role-based access for administrators, employees, clients, and partners.
+- **Business Management:** Register, manage, and categorize businesses.
+- **Data Import:** Import business records from Excel (`.xlsx`) and CSV files.
+- **CRM:** Manage potential clients and business relationships.
+- **Notifications:** Receive and manage system notifications.
+- **Commission Management:** Manage and track partner commissions.
+- **AI Grant Assistant:** AI-powered assistance for grant-related information using Google Gemini.
+- **Multilingual Interface:** Albanian and English language support.
+- **Dark and Light Mode:** Two interface themes with saved preferences.
+
+## Demo Accounts
+
+The following accounts are available for testing the online application.
+
+| Role       | Email                     | Dashboard  |
+| ---------- | ------------------------- | ---------- |
+| Admin      | `admin@urban.example`     | `/crm`     |
+| Employee   | `employee@urban.example`  | `/crm`     |
+| Employee 2 | `employee2@urban.example` | `/crm`     |
+| Client     | `client@urban.example`    | `/client`  |
+| Partner    | `partner@urban.example`   | `/partner` |
+
+**Demo password:** `UrbanDemo2026!`
+
+These accounts use fictional demonstration data and are intended for testing purposes.
 
 ## Requirements
 
 - Node.js 20 or newer
-- XAMPP MySQL running on port 3307 with the existing `urban_advertising` database
+- XAMPP MySQL running on port `3307`
+- Existing MySQL database named `urban_advertising`
 
-## Setup
+## Local Installation
 
-1. Copy `server/.env.example` to `server/.env` and `client/.env.example` to `client/.env`.
-   Then set `JWT_SECRET` in `server/.env`; the command to generate one is in the file.
-2. Run `npm install` in `server/` and in `client/`.
-3. In `server/`, run `npm run db:test` to check the database connection (read-only).
-4. In `server/`, run `npm run db:migrate` to create the tables. It never drops or resets anything.
-5. In `server/`, run `npm run db:seed` to create the demo accounts and fictional CRM records.
+### 1. Clone the repository
 
-## AI Grant Assistant (optional)
+```bash
+git clone https://github.com/triumfavdyli/urban-advertising-crm.git
+cd urban-advertising-crm
+```
 
-The assistant uses Google Gemini. Set `GEMINI_API_KEY` in `server/.env` and restart the server. The
-key is only used by the backend; never put it in `.env.example`, which is shared. Without a key, the
-grant page shows a message and everything else works as usual.
+### 2. Configure environment variables
 
-The default model, `gemini-3.6-flash`, is available on the free tier. `GEMINI_MODEL` changes it; some
-other models are paid only. On the free tier, Google may use the sent texts to improve its products.
+Copy the example environment files:
 
-## Run
+- `server/.env.example` → `server/.env`
+- `client/.env.example` → `client/.env`
 
-Use two terminals:
+Configure the database connection and generate a `JWT_SECRET` in `server/.env`. Follow the instructions provided in the example file.
 
-| Folder | Command | URL |
-|---|---|---|
-| `server/` | `npm run dev` | http://localhost:5000/api/health |
-| `client/` | `npm run dev` | http://localhost:5173 |
+### 3. Install dependencies
 
-Uploaded documents are stored in `server/storage/`. This private folder is not part of the
-database or of Git, so include it in backups.
+In the `server/` directory:
 
-## Language and theme
+```bash
+npm install
+```
 
-Every page has two buttons at the top right: `EN`/`SQ` for the language, and a moon or sun for Dark
-or Light Mode. Albanian and Light Mode are the defaults. The choice is saved in the browser, so it
-stays after a refresh, after logging out and after the next login.
+In the `client/` directory:
 
-- Texts are in `client/src/i18n/sq.js` and `client/src/i18n/en.js`. Add every text to both files.
-- Colours of both themes are in `client/src/index.css`.
+```bash
+npm install
+```
 
-## Import businesses
+### 4. Test the database connection
 
-Admins and employees can add many businesses at once from Excel (`.xlsx`) or CSV: Businesses → Import businesses. The columns must have names, such as `Emri i biznesit` or `Business name`; their order does not matter. Up to 1000 rows per file. An example is `client/tests/test_business_import.xlsx`.
+From `server/`:
 
-Columns and values such as "E vogël" or "Rekomandim" are recognised automatically. An unknown size or employee stays empty, and an unknown status or source makes the row invalid. The page only asks for help if a required column cannot be found.
+```bash
+npm run db:test
+```
 
-Before saving, the page shows which rows are ready, duplicate (same registration number) or invalid. Existing businesses are never changed.
+This checks the database connection without modifying existing data.
 
-## Demo accounts
+### 5. Run database migrations and seed data
 
-For local demonstration only. The password is `DEMO_PASSWORD` from `server/.env`
-(`UrbanDemo2026!` in the example file). The seeder refuses to run in production.
+```bash
+npm run db:migrate
+npm run db:seed
+```
 
-| Role | Email | Opens |
-|---|---|---|
-| Admin | `admin@urban.example` | `/crm` |
-| Employee | `employee@urban.example` | `/crm` |
-| Employee 2 | `employee2@urban.example` | `/crm` |
-| Client | `client@urban.example` | `/client` |
-| Partner | `partner@urban.example` | `/partner` |
+Migrations create the required tables without dropping or resetting existing data.
 
-Changing `DEMO_PASSWORD` later does not change accounts that already exist.
+The seeder creates demonstration accounts and fictional CRM records. It refuses to run in production.
+
+### 6. Start the application
+
+Run the backend from `server/`:
+
+```bash
+npm run dev
+```
+
+Run the frontend from `client/`:
+
+```bash
+npm run dev
+```
+
+The application will be available at:
+
+- Frontend: [http://localhost:5173](http://localhost:5173)
+- Backend API: [http://localhost:5000/api](http://localhost:5000/api)
+
+## AI Grant Assistant
+
+The AI Grant Assistant integrates with Google Gemini.
+
+To enable it:
+
+1. Create an API key at [https://aistudio.google.com/api-keys](https://aistudio.google.com/api-keys).
+2. Add the key as `GEMINI_API_KEY` in `server/.env`.
+3. Restart the backend.
+
+The API key must remain on the backend and should never be exposed in frontend environment variables or committed to GitHub.
+
+Without an API key, the rest of the CRM remains functional.
+
+## Language and Theme
+
+The application supports Albanian and English.
+
+- Translation files: `client/src/i18n/sq.js` and `client/src/i18n/en.js`
+- Theme configuration: `client/src/index.css`
+
+Albanian and Light Mode are the defaults. User preferences are saved in the browser.
+
+## Business Import
+
+Administrators and employees can import multiple businesses through Excel (`.xlsx`) or CSV files.
+
+- Supports up to 1,000 rows per file.
+- Recognizes column names in Albanian and English.
+- Automatically identifies supported categories and values.
+- Detects duplicate registration numbers.
+- Displays valid, duplicate, and invalid rows before saving.
+- Existing businesses are not modified during import.
+
+An example import file is available at `client/tests/test_business_import.xlsx`.
+
+## File Storage
+
+Uploaded documents are stored in `server/storage/`.
+
+This directory is excluded from Git and is not part of the database. Include it separately when creating backups.
 
 ## Tests
 
-- `server/`: `npm test`. Uses the configured database, and removes only the records it creates.
-- `client/`: `npm test` (the Albanian and English texts, and reading and writing spreadsheets), `npm run lint` and `npm run build`.
+### Backend
+
+```bash
+npm test
+```
+
+### Frontend
+
+```bash
+npm test
+npm run lint
+npm run build
+```
+
+Backend tests use the configured database and remove only the records they create.
+
+---
+
+**Note:** Urban Advertising CRM is an independently developed project. The online demo is provided for evaluation and demonstration purposes.
