@@ -1,0 +1,3 @@
+# The API must come first. Serving it from this domain keeps the login cookie same-site.
+/api/*  https://urban-advertising-crm.onrender.com/api/:splat  200
+/*      /index.html  200
