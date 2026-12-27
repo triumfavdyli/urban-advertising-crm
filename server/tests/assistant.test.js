@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { after, before, beforeEach, test } from 'node:test';
 import { env } from '../config/env.js';
 import { Business, Grant, GrantApplication } from '../models/index.js';
+import { timing } from '../services/aiAnswers.js';
 import {
   cleanUp,
   createBusiness,
@@ -66,6 +67,7 @@ before(async () => {
     errors: 'admin',
     busy: 'admin',
     retry: 'admin',
+    slow: 'admin',
     staffA: 'employee',
     staffB: 'employee',
     client: 'client',
@@ -265,6 +267,44 @@ test('a busy AI service is asked once more', async () => {
   reply = busy;
   assert.equal((await summarize('retry')).body.code, 'AI_UNAVAILABLE');
   assert.equal(calls.length, 2);
+});
+
+test('a slow answer is collected with further requests, only by the user who asked', async (t) => {
+  const { wait } = timing;
+  t.after(() => {
+    timing.wait = wait;
+  });
+  // Netlify ends requests after 26 seconds.
+  assert.ok(wait <= 22000);
+
+  const collect = (who, id) => request('GET', `/crm/ai/answers/${id}`, { cookie: cookies[who] });
+  const askSlowly = async () => {
+    timing.wait = 50;
+    let finish;
+    const later = new Promise((resolve) => (finish = resolve));
+    reply = () => later;
+    const { status, body } = await summarize('slow');
+    assert.equal(status, 202);
+    assert.equal((await collect('slow', body.id)).status, 202);
+    timing.wait = wait;
+    return { id: body.id, finish };
+  };
+
+  const good = await askSlowly();
+  good.finish(answer(SUMMARY));
+  const { status, body } = await collect('slow', good.id);
+  assert.equal(status, 200);
+  assert.equal(body.summary, SUMMARY.summary);
+  assert.equal((await collect('admin', good.id)).status, 404);
+  assert.equal((await collect('client', good.id)).status, 403);
+  assert.equal((await collect('nobody', good.id)).status, 401);
+  assert.equal((await collect('slow', 'unknown')).status, 404);
+  assert.equal(calls.length, 1);
+
+  const bad = await askSlowly();
+  bad.finish(json(429, {}));
+  const failed = await collect('slow', bad.id);
+  assert.deepEqual([failed.status, failed.body.code], [503, 'AI_QUOTA']);
 });
 
 test('the number of AI requests per user is limited', async () => {

@@ -3,6 +3,7 @@ import { rateLimit } from 'express-rate-limit';
 import { optionsWith } from '../controllers/recordController.js';
 import { numericParam } from '../middleware/numericParam.js';
 import { validate } from '../middleware/validate.js';
+import { collectAnswer, sendAnswer } from '../services/aiAnswers.js';
 import * as assistant from '../services/grantAssistantService.js';
 import { grantMatchSchema } from '../utils/schemas.js';
 
@@ -19,11 +20,12 @@ const aiLimiter = rateLimit({
 });
 
 router.get('/ai/status', optionsWith(assistant.getStatus));
+router.get('/ai/answers/:answerId', collectAnswer);
 router.post('/grants/:id/ai-summary', aiLimiter, async (req, res) => {
-  res.json(await assistant.summarizeGrant(req.params.id));
+  await sendAnswer(res, assistant.summarizeGrant(req.params.id), req.user);
 });
 router.post('/grants/:id/ai-match', aiLimiter, validate(grantMatchSchema), async (req, res) => {
-  res.json(await assistant.matchBusiness(req.params.id, req.body, req.user));
+  await sendAnswer(res, assistant.matchBusiness(req.params.id, req.body, req.user), req.user);
 });
 
 export default router;

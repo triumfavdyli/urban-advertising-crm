@@ -125,6 +125,14 @@ The application will be available at:
 - Frontend: [http://localhost:5173](http://localhost:5173)
 - Backend API: [http://localhost:5000/api](http://localhost:5000/api)
 
+## Deployment
+
+The production build always calls the API at `/api` on its own domain. Netlify forwards these requests to Render (`client/public/_redirects`), so the login cookie belongs to the website itself. Browsers that block third-party cookies, such as those on iPhones, reject it otherwise.
+
+- `VITE_API_URL` is only used by `npm run dev`. Do not set it on Netlify.
+- On Render, `CLIENT_URL` must be the exact address of the website and `NODE_ENV` must be `production`.
+- If the address of the backend changes, update `client/public/_redirects`.
+
 ## AI Grant Assistant
 
 The AI Grant Assistant integrates with Google Gemini.
