@@ -1,0 +1,65 @@
+import {
+  Bell,
+  Building2,
+  CalendarClock,
+  ChartColumn,
+  Coins,
+  FileCheck,
+  FileText,
+  FolderKanban,
+  HandCoins,
+  Handshake,
+  Inbox,
+  LayoutDashboard,
+  ListTodo,
+  Tag,
+  Target,
+  UserRound,
+  UserRoundCheck,
+  Users,
+} from 'lucide-react'
+import t from '../i18n'
+
+const crm = [
+  { label: t.nav.dashboard, icon: LayoutDashboard, to: '/crm', end: true },
+  { label: t.nav.businesses, icon: Building2, to: '/crm/businesses' },
+  { label: t.nav.leads, icon: Target, to: '/crm/leads' },
+  { label: t.nav.activities, icon: CalendarClock, to: '/crm/activities' },
+  { label: t.nav.tasks, icon: ListTodo, to: '/crm/tasks' },
+  { label: t.nav.grants, icon: HandCoins, to: '/crm/grants' },
+  { label: t.nav.applications, icon: FileCheck, to: '/crm/applications' },
+  { label: t.nav.projects, icon: FolderKanban, to: '/crm/projects' },
+  { label: t.nav.documents, icon: FileText, to: '/crm/documents' },
+  { label: t.nav.serviceRequests, icon: Inbox, to: '/crm/service-requests' },
+  { label: t.nav.referrals, icon: Handshake, to: '/crm/referrals' },
+  { label: t.nav.reports, icon: ChartColumn, to: '/crm/reports' },
+  { label: t.nav.notifications, icon: Bell, to: '/crm/notifications' },
+]
+
+export const NAV_BY_ROLE = {
+  admin: [
+    ...crm,
+    { label: t.nav.partners, icon: UserRoundCheck, to: '/crm/partners' },
+    { label: t.nav.commissions, icon: Coins, to: '/crm/commissions' },
+    { label: t.nav.accounts, icon: Users, to: '/crm/accounts' },
+  ],
+  employee: crm,
+  client: [
+    { label: t.nav.dashboard, icon: LayoutDashboard, to: '/client', end: true },
+    { label: t.nav.myBusiness, icon: Building2, to: '/client/business' },
+    { label: t.nav.myProjects, icon: FolderKanban, to: '/client/projects' },
+    { label: t.nav.availableGrants, icon: HandCoins, to: '/client/grants' },
+    { label: t.nav.applications, icon: FileCheck, to: '/client/applications' },
+    { label: t.nav.documents, icon: FileText, to: '/client/documents' },
+    { label: t.nav.serviceRequests, icon: Inbox, to: '/client/service-requests' },
+    { label: t.nav.notifications, icon: Bell, to: '/client/notifications' },
+    { label: t.nav.myProfile, icon: UserRound, to: '/client/profile' },
+  ],
+  partner: [
+    { label: t.nav.dashboard, icon: LayoutDashboard, to: '/partner', end: true },
+    { label: t.nav.myCode, icon: Tag, to: '/partner/code' },
+    { label: t.nav.myReferrals, icon: Handshake, to: '/partner/referrals' },
+    { label: t.nav.commissions, icon: Coins, to: '/partner/commissions' },
+    { label: t.nav.myProfile, icon: UserRound, to: '/partner/profile' },
+  ],
+}

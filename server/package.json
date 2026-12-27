@@ -1,0 +1,32 @@
+{
+  "name": "urban-crm-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express API for the Urban Advertising CRM",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "db:test": "node utils/testConnection.js",
+    "db:migrate": "node utils/migrate.js",
+    "db:seed": "node seeders/demoAccounts.js && node seeders/demoData.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.27.0",
+    "sequelize": "^6.37.8",
+    "umzug": "3.8.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

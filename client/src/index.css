@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #ffffff;
+  --color-primary: #1c398e;
+  --color-primary-hover: #193cb8;
+  --color-danger: #c10007;
+  --color-danger-hover: #9f0712;
+  --color-success: #006045;
+  --color-nav: #162456;
+  --color-nav-active: #193cb8;
+  --color-nav-hover: #1c398e;
+  --color-chart: #1e40af;
+}
+
+/* Dark Mode gives the same names other values: slate-50 stays "the page" and
+   slate-900 stays "the text". So the components need no separate dark styles. */
+.dark {
+  color-scheme: dark;
+
+  --color-surface: #151f33;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-danger: #c81e1e;
+  --color-danger-hover: #a51717;
+  --color-success: #065f46;
+  --color-nav: #0a1122;
+  --color-nav-active: #1d4ed8;
+  --color-nav-hover: #1a2a4f;
+  --color-chart: #3b82f6;
+
+  --color-slate-50: #0d1526;
+  --color-slate-100: #223049;
+  --color-slate-200: #2c3b56;
+  --color-slate-300: #51627f;
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #a9b6c9;
+  --color-slate-700: #cbd5e1;
+  --color-slate-900: #f1f5f9;
+
+  --color-blue-50: #16294d;
+  --color-blue-100: #1e3a70;
+  --color-blue-700: #60a5fa;
+  --color-blue-800: #93c5fd;
+  --color-blue-900: #bfdbfe;
+
+  --color-red-50: #3d1820;
+  --color-red-100: #5a1f2a;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
+
+  --color-emerald-100: #11403a;
+  --color-emerald-800: #a7f3d0;
+}

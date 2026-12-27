@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Before the page is drawn, so that it does not flash in the wrong theme.
+      try {
+        if (localStorage.getItem('urban-theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('urban-language') === 'en') document.documentElement.lang = 'en'
+      } catch {
+        // Storage is blocked: Albanian and Light Mode
+      }
+    </script>
+    <title>Urban Advertising CRM</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
