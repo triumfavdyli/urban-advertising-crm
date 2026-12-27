@@ -479,7 +479,7 @@ export default {
   uploadedByAgency: 'nga Urban Advertising',
   shareWithClient: 'Ndaj me klientin',
   hideFromClient: 'Fshih nga klienti',
-  notRelated: 'Pa lidhje',
+  notRelated: 'Të tjera',
   fileHint: 'PDF, Word (.docx), Excel (.xlsx), JPG ose PNG, deri në 10 MB.',
   visibilityHint: 'Dokumentet e brendshme nuk shihen nga klienti.',
   visibilities: { Internal: 'I brendshëm', Client: 'I ndarë me klientin' },
