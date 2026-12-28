@@ -25,6 +25,8 @@ export const env = {
     name: process.env.DB_NAME,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD || '',
+    // Some dashboards store the line breaks of a certificate as "\n".
+    sslCa: process.env.DB_SSL_CA?.replaceAll('\\n', '\n').trim() || '',
   },
   jwt: {
     secret: process.env.JWT_SECRET,

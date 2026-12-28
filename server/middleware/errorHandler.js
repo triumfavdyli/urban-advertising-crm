@@ -1,5 +1,6 @@
 import { UniqueConstraintError } from 'sequelize';
 import { ApiError } from '../utils/ApiError.js';
+import { describeError, isConnectionError } from '../utils/databaseStatus.js';
 
 export function notFound(req, res) {
   res.status(404).json({ message: 'Route not found' });
@@ -15,6 +16,11 @@ export function errorHandler(err, req, res, next) {
       Object.keys(err.fields).map((field) => [toCamelCase(field), ['Already in use']])
     );
     err = new ApiError(409, 'ALREADY_EXISTS', 'This value is already in use', fields);
+  }
+
+  if (isConnectionError(err)) {
+    console.error(`Database unavailable: ${describeError(err)}`);
+    err = new ApiError(503, 'DATABASE_UNAVAILABLE', 'The service is temporarily unavailable');
   }
 
   const status = err.status || 500;

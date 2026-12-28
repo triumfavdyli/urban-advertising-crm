@@ -832,6 +832,7 @@ export default {
     ROLE_NOT_CHANGEABLE: 'This role cannot be changed.',
     OWN_ACCOUNT: 'You cannot do this to your own account.',
     NETWORK: 'The server cannot be reached. Try again.',
+    DATABASE_UNAVAILABLE: 'The service is temporarily unavailable. Try again shortly.',
     UNKNOWN: 'Something went wrong. Try again.',
   },
 }

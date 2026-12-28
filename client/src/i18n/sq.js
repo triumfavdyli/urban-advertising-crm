@@ -833,6 +833,7 @@ export default {
     ROLE_NOT_CHANGEABLE: 'Ky rol nuk mund të ndryshohet.',
     OWN_ACCOUNT: 'Nuk mund ta bësh këtë me llogarinë tënde.',
     NETWORK: 'Serveri nuk mund të arrihet. Provo përsëri.',
+    DATABASE_UNAVAILABLE: 'Shërbimi është përkohësisht i padisponueshëm. Provo përsëri pas pak.',
     UNKNOWN: 'Ndodhi një gabim. Provo përsëri.',
   },
 }

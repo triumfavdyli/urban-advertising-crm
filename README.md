@@ -132,6 +132,8 @@ The production build always calls the API at `/api` on its own domain. Netlify f
 - `VITE_API_URL` is only used by `npm run dev`. Do not set it on Netlify.
 - On Render, `CLIENT_URL` must be the exact address of the website and `NODE_ENV` must be `production`.
 - If the address of the backend changes, update `client/public/_redirects`.
+- On Render, `DB_SSL_CA` must contain the CA certificate of the Railway database, including the `BEGIN` and `END` lines. Connections to a remote database are always encrypted and verified against it. Read it from the Railway MySQL service with `railway ssh`, then `cat /var/lib/mysql/ca.pem`. Never copy `ca-key.pem` or other `-key.pem` files. Rebuilding the database volume creates a new CA.
+- On Render, set the health check path to `/api/health`. It answers `503` while the database is unavailable, so a version that cannot reach the database does not replace a working one.
 
 ## AI Grant Assistant
 
