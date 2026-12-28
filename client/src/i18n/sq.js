@@ -10,6 +10,10 @@ export default {
   retry: 'Kontrollo përsëri',
 
   loading: 'Duke u ngarkuar…',
+  connecting: 'Duke u lidhur me serverin...',
+  connectingHint: 'Kjo mund të zgjasë disa sekonda derisa serveri të niset.',
+  connectError: 'Serveri nuk u përgjigj.',
+  connectErrorHint: 'Mund të jetë ende duke u nisur. Prit pak dhe provo përsëri.',
   loadError: 'Të dhënat nuk mund të ngarkohen.',
 
   switchLanguage: 'Switch to English',

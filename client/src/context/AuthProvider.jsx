@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import api from '../services/api'
 import * as authService from '../services/authService'
 import { AuthContext } from './AuthContext'
@@ -6,14 +6,27 @@ import { AuthContext } from './AuthContext'
 export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [timedOut, setTimedOut] = useState(false)
 
   // The browser cannot read the login cookie, so ask the backend who is logged in.
-  useEffect(() => {
+  // Without an answer in time that stays unknown: "loading" remains and the user can retry.
+  const checkSession = useCallback(() => {
+    setTimedOut(false)
     authService
       .getCurrentUser()
-      .then(setUser, () => setUser(null))
-      .finally(() => setLoading(false))
+      .catch((error) => {
+        if (error.code === 'ECONNABORTED') throw error
+        return null
+      })
+      .then(
+        (found) => {
+          setUser(found)
+          setLoading(false)
+        },
+        () => setTimedOut(true),
+      )
   }, [])
+  useEffect(checkSession, [checkSession])
 
   useEffect(() => {
     const id = api.interceptors.response.use(undefined, (error) => {
@@ -27,6 +40,8 @@ export default function AuthProvider({ children }) {
     () => ({
       user,
       loading,
+      timedOut,
+      checkSession,
       setUser,
       login: async (email, password) => setUser(await authService.login(email, password)),
       logout: async () => {
@@ -34,7 +49,7 @@ export default function AuthProvider({ children }) {
         setUser(null)
       },
     }),
-    [user, loading],
+    [user, loading, timedOut, checkSession],
   )
 
   return <AuthContext value={value}>{children}</AuthContext>

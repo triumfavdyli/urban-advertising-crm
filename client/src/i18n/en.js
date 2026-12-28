@@ -11,6 +11,10 @@ export default {
   retry: 'Check again',
 
   loading: 'Loading…',
+  connecting: 'Connecting to server...',
+  connectingHint: 'This may take a few seconds while the server starts.',
+  connectError: 'The server did not respond.',
+  connectErrorHint: 'It may still be starting. Wait a moment and try again.',
   loadError: 'The data could not be loaded.',
 
   switchLanguage: 'Kalo në shqip',

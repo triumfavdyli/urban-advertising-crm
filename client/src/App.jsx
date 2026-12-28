@@ -1,5 +1,6 @@
 import { lazy } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import ConnectingScreen from './components/ConnectingScreen'
 import ProtectedRoute from './components/ProtectedRoute'
 import AuthProvider from './context/AuthProvider'
 import ToastProvider from './context/ToastProvider'
@@ -50,6 +51,11 @@ const MyReferrals = lazy(() => import('./pages/partner/MyReferrals'))
 const MyReferralDetails = lazy(() => import('./pages/partner/MyReferralDetails'))
 const MyCommissions = lazy(() => import('./pages/partner/MyCommissions'))
 const PartnerProfile = lazy(() => import('./pages/partner/PartnerProfile'))
+
+function ServerConnection() {
+  const { loading, timedOut, checkSession } = useAuth()
+  return <ConnectingScreen waiting={loading} failed={timedOut} onRetry={checkSession} />
+}
 
 function AppRoutes() {
   const { loading } = useAuth()
@@ -134,6 +140,7 @@ export default function App() {
       <AuthProvider>
         <ToastProvider>
           <AppRoutes />
+          <ServerConnection />
         </ToastProvider>
       </AuthProvider>
     </BrowserRouter>
