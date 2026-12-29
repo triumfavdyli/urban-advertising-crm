@@ -53,3 +53,13 @@
   --color-emerald-100: #11403a;
   --color-emerald-800: #a7f3d0;
 }
+
+/* Safari on iPhone zooms in when a field with text under 16px is tapped, and stays zoomed in,
+   also after login. The second condition is a phone held sideways. */
+@media (pointer: coarse) and ((width < 40rem) or (height < 30rem)) {
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+}
