@@ -13,10 +13,30 @@
         // Storage is blocked: Albanian and Light Mode
       }
     </script>
+    <link rel="stylesheet" href="/src/index.css" />
     <title>Urban Advertising CRM</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Copy of ConnectingScreen.jsx, shown until the JavaScript has loaded. React replaces it. -->
+      <div class="fixed inset-0 z-20 flex flex-col items-center justify-center bg-nav px-6 text-center text-white">
+        <p class="text-2xl font-semibold">Urban Advertising CRM</p>
+        <div role="status">
+          <span
+            aria-hidden="true"
+            class="mx-auto mt-8 block size-10 animate-spin rounded-full border-3 border-white/20 border-t-white"
+          ></span>
+          <p id="connecting" class="mt-8 font-medium">Duke u lidhur me serverin...</p>
+          <p id="connecting-hint" class="mt-1 text-sm text-white/70">Kjo mund të zgjasë disa sekonda derisa serveri të niset.</p>
+        </div>
+      </div>
+    </div>
+    <script>
+      if (document.documentElement.lang === 'en') {
+        document.getElementById('connecting').textContent = 'Connecting to server...'
+        document.getElementById('connecting-hint').textContent = 'This may take a few seconds while the server starts.'
+      }
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

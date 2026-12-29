@@ -5,7 +5,6 @@ import ProtectedRoute from './components/ProtectedRoute'
 import AuthProvider from './context/AuthProvider'
 import ToastProvider from './context/ToastProvider'
 import { useAuth } from './hooks/useAuth'
-import t from './i18n'
 import AppLayout from './layouts/AppLayout'
 import PortalLayout from './layouts/PortalLayout'
 import Login from './pages/auth/Login'
@@ -60,7 +59,8 @@ function ServerConnection() {
 function AppRoutes() {
   const { loading } = useAuth()
 
-  if (loading) return <p>{t.loading}</p>
+  // ConnectingScreen covers the page meanwhile.
+  if (loading) return null
 
   return (
     <Routes>
